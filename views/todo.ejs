@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css"> <!-- Your provided stylesheet -->
+    <style>
+        body {
+            background-color: #121212; /* Dark background */
+            color: #E0E0E0; /* Light grey text */
+        }
+
+        /* Additional styles for the + button */
+        .add-task {
+            font-size: 3rem;
+            color: #E0E0E0; /* Matching light grey text */
+            text-align: center;
+            cursor: pointer; /* Ensure the button looks clickable */
+        }
+
+        .add-task:hover {
+            color: #BB86FC; /* Accent color for hover state */
+        }
+
+        /* Task list styles */
+        #task-list {
+            list-style-type: none; /* Remove bullet points */
+            padding: 0;
+        }
+
+        #task-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: azure;
+        }
+
+        /* Larger checkbox */
+        input[type="checkbox"] {
+            transform: scale(1.5); /* Make the checkbox bigger */
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <h1><a class="navbar-brand" href="#">To Do</a></h1>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="journal">Daily Entry</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard">Dashboard</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section>
+            <ul id="task-list">
+                <!-- Display tasks dynamically from the database -->
+                <% taskList.forEach(function(task) { %>
+                    <li id="task-item-<%= task._id %>">
+                        <input type="checkbox" id="task-<%= task._id %>" <%= task.completed ? 'checked' : '' %> >
+                        <label for="task-<%= task._id %>"><%= task.description %></label>
+                        <% if (task.date) { %>
+                            <label for="task-<%= task._id %>">
+                                - Deadline: <%= new Date(task.date).toLocaleDateString('en-US', {
+                                    weekday: 'long',
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric'
+                                }) %>
+                            </label>
+                        <% } %>
+                    </li>
+                <% }) %>
+            </ul>
+
+            <!-- Add New Task Button -->
+            <div class="add-task" onclick="openModal()">+</div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 My To-Do List. All rights reserved.</p>
+    </footer>
+
+    <!-- Include Bootstrap's JS and Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+       
+        function openModal() {
+            window.location.href = "/addToDo";
+        }
+
+    document.getElementById('task-list').addEventListener('change', function(event) {
+        // Check if the changed element is a checkbox
+        if (event.target && event.target.type === 'checkbox') {
+            const checkbox = event.target;
+            const taskId = checkbox.id.split('-')[1]; // Get task ID from checkbox ID
+
+            // Handle task deletion only when the checkbox is checked
+            if (checkbox.checked) {
+                fetch(`/deleteTask/${taskId}`, {
+                    method: 'DELETE'
+                })
+                .then(response => {
+                    console.log("back");
+                    if (response.ok) {
+                        const taskItem = document.getElementById(`task-item-${taskId}`);
+                        if (taskItem) {
+                            taskItem.remove(); // Remove the task from the frontend
+                            console.log('Removing task from frontend:', taskItem);
+                        }
+                    } else {
+                        console.error('Failed to delete task from backend');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error deleting task:', error);
+                });
+            }
+        }
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Journal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body {
+            background-color: #121212;
+            color: #E0E0E0;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        main {
+            position: relative;
+            height: calc(100vh - 56px); /* Adjust height to exclude navbar */
+            overflow-y: auto; /* Enable scrolling for the main content */
+        }
+
+        .entry-tile,
+        .add-entry-tile {
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            color: #000000;
+            height: 150px; /* Reduced height for the add tile and kept all tiles consistent */
+            width: 250px;
+        }
+
+        .entry-tile:hover,
+        .add-entry-tile:hover {
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        .entry-date {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1f1d1d;
+        }
+
+        .entry-preview {
+            font-size: 0.9em;
+            color: #333333;
+        }
+
+        /* Fixed Add New Entry Tile */
+        .fixed-add-entry {
+            position: absolute;
+            top: 20;
+            left: 80;
+            margin: 1px;
+            z-index: 1000;
+            width: 200px; /* Keeping the tile size consistent with .col-md-4 */
+        }
+
+        .add-entry-tile {
+            background-color: #cdcbcf;
+            color: #1f1d1d;
+            padding: 30px 20px; /* Slightly less padding to reduce the height */
+        }
+
+        .add-entry-tile:hover {
+            background-color: #e1dbe6;
+        }
+
+        /* Grid layout for the entry tiles */
+        .entry-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+            grid-gap: 20px;
+            gap: 10px; /* Consistent gap between the tiles */
+            margin-top: 10px; /* Adds space between fixed tile and grid */
+            padding-left: calc(25%); /* Offset the first column to make space for the fixed tile */
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #E0E0E0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <h1><a class="navbar-brand" href="#">Daily Entry</a></h1>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/todo">To Do</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/dashboard">Dashboard</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Entries</h2>
+
+            <!-- Fixed Add New Entry Tile -->
+            <div class="fixed-add-entry">
+                <div class="add-entry-tile" onclick="openNewEntryModal()">
+                    <div class="plus-icon">+</div>
+                    <div>Add New Entry</div>
+                </div>
+            </div>
+
+            <!-- Scrollable container for journal entries -->
+            <div class="entry-container">
+                <% entryList.forEach(function(entry) { %>
+                <div class="col-md-4">
+                    <div class="entry-tile" onclick="viewEntry(this)" data-entry-id="<%= entry._id %>">
+                        <div class="entry-date">
+                            <%= new Date(entry.date).toLocaleDateString('en-US', { 
+                                day: 'numeric', 
+                                month: 'long', 
+                                year: 'numeric' 
+                            }) %>
+                        </div>
+                        <div class="entry-preview">
+                            <%= entry.description.substring(0, 20) %>...
+                        </div>
+                        <div class="full-content d-none">
+                            <%= entry.description %>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+            
+        </section>
+    </main>
+
+    <script>
+        function openNewEntryModal() {
+            window.location.href = "/add";
+        }
+
+        function viewEntry(entryElement) {
+            // Get the entry data from the selected entry tile
+            const entryDate = entryElement.querySelector('.entry-date').textContent;
+            const entryContent = entryElement.querySelector('.full-content').textContent;
+            const entryPreview = entryElement.querySelector('.entry-preview').textContent;
+            const entryId = entryElement.dataset.entryId;
+
+            // Save the entry data to localStorage to pass to the new page
+            localStorage.setItem('entryDate', entryDate);
+            localStorage.setItem('entryContent', entryContent);
+            localStorage.setItem('entryPreview', entryPreview);
+            localStorage.setItem('entryId', entryId);
+
+            // Redirect to the new "view" page
+            window.location.href = '/view'; // Assuming the URL path for the view page is '/view'
+        }
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

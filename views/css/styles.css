@@ -1,0 +1,144 @@
+/* Global Styles */
+body {
+    background-color: #121212; /* Dark background */
+    color: #E0E0E0; /* Light grey text for readability */
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Navbar Styles */
+nav {
+    background-color: #343a40; /* Matching dark color for navbar */
+    width: 100%;
+    align-items:right;
+}
+nav:nav-item{
+    margin: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav ul li {
+    display: inline;
+}
+
+nav ul li a {
+    color: #E0E0E0; /* Light grey text for navbar links */
+    /*text-decoration: none;*/
+    padding: 10px 20px;
+    transition: background-color 0.3s ease;
+    align-items: right;
+}
+
+nav ul li a:hover {
+    background-color: #323232; /* Slightly lighter shade for hover effect */
+    border-radius: 5px;
+}
+
+/* Button Styles */
+button, .btn {
+    background-color: #1F1B24; /* Matching dark color for buttons */
+    color: #E0E0E0; /* Light grey text */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 16px;
+}
+
+button:hover, .btn:hover {
+    background-color: #323232; /* Slightly lighter shade for hover effect */
+    transform: scale(1.05); /* Slightly enlarge button on hover */
+}
+
+/* Header Styles */
+header {
+    background-color:#343a40; /* Matching dark color for header */
+    color: #E0E0E0;
+    text-align: left;
+    padding: 5px 20px;
+    margin:0;
+    padding:0;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Main Content Styles */
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    color: #E0E0E0; /* Accent color for section headings */
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+section h5{
+    color:#121212;
+}
+
+section p {
+    line-height: 1.6;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #343a40; /* Matching dark color for footer */
+    color: #E0E0E0;
+    text-align: center;
+    padding: 20px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Form Input Styles */
+input[type="text"], input[type="email"], textarea {
+    background-color: #1F1B24;
+    color: #E0E0E0;
+    border: 1px solid #323232;
+    padding: 10px;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    border-color: #BB86FC; /* Accent color for focus state */
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Link Styles */
+a {
+    color: #e3e0e6; /* Accent color for links */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+}
