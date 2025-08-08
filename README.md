@@ -53,10 +53,3 @@ The backend is powered by **MongoDB** and includes secure **authentication with 
 | DELETE | `/todos/:id`    | Delete a to-do item            |
 
 ---
-
-## ⚙️ Installation & Setup
-
-1️⃣ **Clone the repository**
-```bash
-git clone https://github.com/yourusername/daysync.git
-cd daysync
