@@ -1,5 +1,5 @@
 const mongoose=require("mongoose");
-const uri = "mongodb+srv://nikv7781:alpha7781@cluster0.ggpsptz.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+
 
 
 function connectToMongo(){
